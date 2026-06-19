@@ -1,0 +1,70 @@
+
+<link rel="stylesheet" href="style.css">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<div class="game-container">
+
+    <div class="header">
+        <h1>🍎 SET GAME ONLINE 🍊</h1>
+    </div>
+
+    <div class="lobby">
+
+        <input
+        id="name"
+        placeholder="Enter Name">
+
+        <button id="joinBtn">
+            Join Game
+        </button>
+
+    </div>
+
+    <div class="player-panel">
+
+        <h2>👥 Players</h2>
+
+        <div id="players"></div>
+
+    </div>
+    <div class="score-panel">
+
+    <h2>🏆 Scoreboard</h2>
+
+    <div id="scoreboard"></div>
+
+</div>
+
+    <h2 id="status"></h2>
+
+    <h2 id="turnInfo"></h2>
+
+    <div class="cards-panel">
+
+        <h2>🎴 Your Cards</h2>
+
+        <div id="cards"></div>
+
+    </div>
+
+    <div class="controls">
+
+        <button id="passBtn">
+            Pass Card
+        </button>
+
+        <button id="setBtn">
+            CALL SET
+        </button>
+
+    </div>
+
+    <h2 id="result"></h2>
+    <h2 id="timer"></h2>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="script.js"></script>

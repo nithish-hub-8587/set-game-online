@@ -1,0 +1,329 @@
+body{
+    margin:0;
+    background:#0f172a;
+    color:white;
+    font-family:'Segoe UI',sans-serif;
+}
+
+.game-container{
+    max-width:1200px;
+    margin:auto;
+    padding:20px;
+}
+
+.header{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.header h1{
+    color:#fbbf24;
+    font-size:50px;
+    text-shadow:0 0 15px #fbbf24;
+}
+
+.lobby{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    margin-bottom:30px;
+    flex-wrap:wrap;
+}
+
+input{
+    padding:15px;
+    border:none;
+    border-radius:12px;
+    width:280px;
+    font-size:16px;
+    outline:none;
+}
+
+button{
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+    padding:15px 25px;
+    font-weight:bold;
+    font-size:16px;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:translateY(-3px);
+}
+
+#joinBtn{
+    background:#22c55e;
+    color:white;
+    box-shadow:0 0 15px #22c55e;
+}
+
+#passBtn{
+    background:#3b82f6;
+    color:white;
+    box-shadow:0 0 15px #3b82f6;
+}
+
+#setBtn{
+    background:#ef4444;
+    color:white;
+    box-shadow:0 0 15px #ef4444;
+}
+
+.player-panel,
+.score-panel{
+    background:#1e293b;
+    padding:20px;
+    border-radius:20px;
+    margin-bottom:20px;
+    box-shadow:0 0 15px rgba(255,255,255,0.05);
+}
+
+.player-panel h2,
+.score-panel h2{
+    margin-top:0;
+}
+
+#players{
+    display:flex;
+    flex-wrap:wrap;
+    gap:15px;
+}
+
+.player-card{
+    background:#334155;
+    padding:15px 20px;
+    border-radius:15px;
+    font-weight:bold;
+    transition:.3s;
+}
+
+.player-card:hover{
+    transform:scale(1.05);
+}
+
+.score-row{
+    background:#334155;
+    margin:10px 0;
+    padding:12px;
+    border-radius:12px;
+    font-size:18px;
+}
+
+.cards-panel{
+    margin-top:30px;
+}
+
+.cards-panel h2{
+    text-align:center;
+}
+
+#cards{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+    margin-top:20px;
+}
+
+.card{
+
+    width:140px;
+    height:180px;
+
+    background:white;
+    color:black;
+
+    border-radius:20px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    font-size:60px;
+
+    cursor:pointer;
+
+    transition:
+    transform .3s,
+    box-shadow .3s;
+
+}
+
+.card:hover{
+    transform:
+    translateY(-12px)
+    scale(1.05);
+
+    box-shadow:
+    0 12px 25px
+    rgba(0,0,0,.5);
+}
+
+.selected-card{
+    border:5px solid #22c55e;
+    box-shadow:
+    0 0 20px #22c55e;
+}
+
+.controls{
+    text-align:center;
+    margin-top:30px;
+}
+
+#turnInfo{
+    text-align:center;
+    color:#fbbf24;
+    font-size:30px;
+    font-weight:bold;
+    margin-top:20px;
+}
+
+#status{
+    text-align:center;
+    color:#22c55e;
+}
+
+#result{
+    text-align:center;
+    font-size:32px;
+    font-weight:bold;
+    color:#22c55e;
+    margin-top:20px;
+}
+
+.winner{
+    animation:winnerGlow 1s infinite;
+}
+
+@keyframes winnerGlow{
+
+    0%{
+        text-shadow:0 0 5px gold;
+    }
+
+    50%{
+        text-shadow:
+        0 0 20px gold,
+        0 0 40px gold;
+    }
+
+    100%{
+        text-shadow:0 0 5px gold;
+    }
+
+}
+
+@media(max-width:768px){
+
+    .header h1{
+        font-size:32px;
+    }
+
+    .card{
+        width:110px;
+        height:150px;
+        font-size:50px;
+    }
+
+    input{
+        width:100%;
+    }
+
+    .lobby{
+        flex-direction:column;
+        align-items:center;
+    }
+
+}
+.player-card{
+
+    animation:
+    slideIn .5s ease;
+
+}
+@keyframes slideIn{
+
+    from{
+
+        opacity:0;
+
+        transform:
+        translateY(20px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:
+        translateY(0);
+
+    }
+
+}
+.winner-popup{
+
+    position:fixed;
+
+    inset:0;
+
+    background:
+    rgba(0,0,0,.9);
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    flex-direction:column;
+
+    font-size:50px;
+
+    z-index:9999;
+
+    color:gold;
+
+}
+@media(max-width:768px){
+
+    .header h1{
+        font-size:32px;
+    }
+
+    .card{
+        width:100px;
+        height:130px;
+        font-size:45px;
+    }
+
+    #cards{
+        gap:10px;
+    }
+
+    .lobby{
+        flex-direction:column;
+        align-items:center;
+    }
+
+    input{
+        width:90%;
+    }
+
+    button{
+        width:90%;
+    }
+
+    .player-panel,
+    .score-panel{
+        padding:15px;
+    }
+
+    #turnInfo{
+        font-size:22px;
+    }
+
+}
